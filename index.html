@@ -38,11 +38,17 @@ h1 span{color:var(--pink)}
 .row-h span{font-size:13px;font-weight:600;color:var(--pinkt);white-space:nowrap}
 .rail{display:flex;gap:12px;padding:0 20px 4px;overflow-x:auto;scroll-snap-type:x mandatory}
 .card{flex:none;width:156px;scroll-snap-align:start;padding:8px;border-radius:16px;background:#fff;border:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.photo{width:100%;height:120px;object-fit:contain;border-radius:10px;background:#fff}
 .tile{height:120px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:Bungee,sans-serif;font-size:15px;color:#fff;letter-spacing:.02em}
 .name{font-size:13px;font-weight:600;line-height:1.3;min-height:51px}
 .buy{min-height:40px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
 .amz{background:var(--navy);color:var(--cream)}
 .shp{background:var(--pink);color:#fff}
+.cookie{position:fixed;left:12px;right:12px;bottom:12px;max-width:536px;margin:0 auto;padding:14px 16px;border-radius:14px;background:var(--navy);color:var(--cream);font-size:13px;line-height:1.45;display:flex;flex-wrap:wrap;gap:10px;align-items:center;box-shadow:0 6px 24px rgba(13,27,62,.25)}
+.cookie[hidden]{display:none}
+.cookie p{margin:0;flex:1 1 220px}
+.cookie button{min-height:40px;padding:0 14px;border-radius:9px;border:0;font:700 13px Inter,sans-serif;cursor:pointer}
+.cookie .ok{background:var(--pink);color:#fff}.cookie .no{background:transparent;color:var(--cream);border:1px solid #4A5F99}
 .empty{margin:0 20px 24px;padding:16px;border-radius:12px;background:#fff;font-size:14px;color:var(--muted);text-align:center}
 footer{padding:24px 20px 36px;background:#fff;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px;text-align:center}
 footer a{color:var(--pinkt);font-weight:700;font-size:14px}
@@ -90,52 +96,59 @@ footer p{margin:0;font-size:12px;line-height:1.5;color:var(--muted)}
     <p>Arte do destaque: criação própria. Marcas e personagens pertencem aos seus respectivos donos.</p>
   </footer>
 </div>
+<div class="cookie" id="cookie" hidden>
+  <p>Usamos cookies do Google Analytics só pra contar visitas e cliques e melhorar a vitrine. Nenhum dado pessoal é vendido.</p>
+  <button class="no" id="ck-no" type="button">Recusar</button>
+  <button class="ok" id="ck-ok" type="button">Aceitar</button>
+</div>
 
 <script>
 // ===== CATÁLOGO: edite aqui =====
-// loja: "amazon" ou "shopee" · tipo: texto curto do quadrado colorido
+// [nome, loja ("amazon"|"shopee"), link de afiliado, tipo (texto do quadrado), foto opcional]
 const SAGAS = [
   { nome: "Wandinha", cor: "#5B3F8C", itens: [
-    ["Jogo Wandinha: Ataque do Hyde (Galápagos)", "shopee", "https://s.shopee.com.br/8ALlnDgcSz", "JOGO"],
+    ["Jogo Wandinha: Ataque do Hyde (Galápagos)", "shopee", "https://s.shopee.com.br/8ALlnDgcSz", "JOGO", "img/8ALlnDgcSz.png"],
+    ["Kit caneca, almofada e almochaveiro", "shopee", "https://s.shopee.com.br/VwBmaIEUX", "KIT", "img/VwBmaIEUX.png"],
+    ["Tapete de porta “Vá embora”", "shopee", "https://s.shopee.com.br/VwBmDDV1Y", "TAPETE", "img/VwBmDDV1Y.png"],
     ["Fusca 1/24 Wandinha com boneco", "amazon", "https://amzn.to/3UdiVsN", "MINIATURA"],
     ["Funko Pop! Wandinha Dançando", "amazon", "https://amzn.to/4m11bx3", "FUNKO"],
-    ["Boneca Wandinha com Mãozinha", "shopee", "https://s.shopee.com.br/7pikyQ14oy", "BONECA"],
     ["Fandombox Mãozinha", "amazon", "https://amzn.to/4m11fgh", "MÃOZINHA"],
-    ["Caneca Wandinha e Mãozinha (rosa)", "amazon", "https://amzn.to/4lXrEeH", "CANECA"],
-    ["Kit caneca, almofada e almochaveiro", "shopee", "https://s.shopee.com.br/VwBmaIEUX", "KIT"],
-    ["Copo com canudo 1200 ml", "shopee", "https://s.shopee.com.br/1LVHDkCNP0", "COPO"],
-    ["Tapete de porta “Vá embora”", "shopee", "https://s.shopee.com.br/VwBmDDV1Y", "TAPETE"],
-    ["Vestido infantil temático", "shopee", "https://s.shopee.com.br/8zuiMW6eAU", "VESTIDO"],
-    ["Kit infantil mochila + caneca", "shopee", "https://s.shopee.com.br/BJLNsh6DP", "MOCHILA"]
+    ["Caneca Wandinha e Mãozinha (rosa)", "amazon", "https://amzn.to/4lXrEeH", "CANECA"]
   ]},
   { nome: "Quarteto Fantástico", cor: "#1F5FBF", itens: [
-    ["Funko Pop! O Coisa", "shopee", "https://s.shopee.com.br/AKPtAEPEiU", "FUNKO"],
-    ["Funko Pop! Tocha Humana", "shopee", "https://s.shopee.com.br/AA6Sy9OcCz", "FUNKO"],
-    ["Funko Pop! Sr. Fantástico", "shopee", "https://s.shopee.com.br/7ASrMpWsha", "FUNKO"],
-    ["Funko Pop! Mulher Invisível e Franklin", "shopee", "https://s.shopee.com.br/30dIQDmswT", "FUNKO"],
+    ["Funko Pop! Mulher Invisível e Franklin", "shopee", "https://s.shopee.com.br/30dIQDmswT", "FUNKO", "img/30dIQDmswT.png"],
+    ["Caneca Quarteto Fantástico (logo 4)", "shopee", "https://s.shopee.com.br/8UyExti4v4", "CANECA", "img/8UyExti4v4.png"],
+    ["Camiseta preta logo 4", "shopee", "https://s.shopee.com.br/3fsUz0JiTP", "CAMISETA", "img/3fsUz0JiTP.png"],
     ["Funko Pop! Surfista Prateada", "amazon", "https://amzn.to/3UxvAXu", "FUNKO"],
-    ["Copo Sky Quarteto Fantástico", "shopee", "https://s.shopee.com.br/4L8g0QsGgx", "COPO"],
-    ["Caneca azul Primeiros Passos", "shopee", "https://s.shopee.com.br/8UyExti4v4", "CANECA"],
-    ["Caneca logo Quarteto", "shopee", "https://s.shopee.com.br/7KlnM89GIn", "CANECA"],
-    ["Camiseta preta logo", "shopee", "https://s.shopee.com.br/3fsUz0JiTP", "CAMISETA"],
     ["Camiseta azul", "amazon", "https://amzn.to/45RnakM", "CAMISETA"]
   ]},
-  { nome: "Superman", cor: "#C8102E", itens: [
-    ["LEGO Superman Mech vs Lex Luthor", "shopee", "https://s.shopee.com.br/2VgtHkVGkV", "LEGO"],
-    ["Funko Pop! Krypto", "amazon", "https://amzn.to/416dGPh", "FUNKO"],
-    ["Caneca que muda de cor", "amazon", "https://amzn.to/4lQyBOg", "CANECA"],
-    ["Colar com pingente", "amazon", "https://amzn.to/4lUF7Uo", "COLAR"]
-  ]},
   { nome: "Smurfs", cor: "#2E8BD6", itens: [
+    ["Smurf Sonoplasta (Schleich)", "shopee", "https://s.shopee.com.br/8KeyS6bx1d", "MINIATURA", "img/8KeyS6bx1d.png"],
     ["Gargamel vs Smurfs (6 bonecos)", "amazon", "https://amzn.to/4mrBLZj", "BONECOS"],
     ["Funko Pop! Smurfette", "amazon", "https://amzn.to/3ITgLfl", "FUNKO"],
     ["Funko Pop! Ranzinza", "amazon", "https://amzn.to/3U84gPG", "FUNKO"],
-    ["Smurf Sonoplasta (Schleich)", "shopee", "https://s.shopee.com.br/8KeyS6bx1d", "MINIATURA"],
     ["Caneca Smurfs", "amazon", "https://amzn.to/40MWZIG", "CANECA"]
+  ]},
+  { nome: "Superman", cor: "#C8102E", itens: [
+    ["Funko Pop! Krypto", "amazon", "https://amzn.to/416dGPh", "FUNKO"],
+    ["Caneca que muda de cor", "amazon", "https://amzn.to/4lQyBOg", "CANECA"],
+    ["Colar com pingente", "amazon", "https://amzn.to/4lUF7Uo", "COLAR"]
   ]}
 ];
 // ===== fim do catálogo =====
 
+const GA_ID = 'G-720VF1Z4DY';
+function loadGA() {
+  if (window.gtag) return;
+  const sc = document.createElement('script'); sc.async = true; sc.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID; document.head.appendChild(sc);
+  window.dataLayer = window.dataLayer || []; window.gtag = function(){ dataLayer.push(arguments); };
+  gtag('js', new Date()); gtag('config', GA_ID);
+}
+let consent = null; try { consent = localStorage.getItem('ck'); } catch (e) {}
+const ck = document.getElementById('cookie');
+if (consent === 'ok') loadGA(); else if (consent !== 'no') ck.hidden = false;
+document.getElementById('ck-ok').onclick = () => { try { localStorage.setItem('ck', 'ok'); } catch (e) {} ck.hidden = true; loadGA(); };
+document.getElementById('ck-no').onclick = () => { try { localStorage.setItem('ck', 'no'); } catch (e) {} ck.hidden = true; };
 function track(name, params) { if (window.gtag) gtag('event', name, params || {}); }
 const rowsEl = document.getElementById('rows'), emptyEl = document.getElementById('empty'), heroEl = document.getElementById('hero'), q = document.getElementById('q');
 const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -148,7 +161,7 @@ function render(term) {
     if (!itens.length) continue;
     total += itens.length;
     html += `<section class="row"><div class="row-h"><h2>${esc(s.nome)}</h2><span>${itens.length} ${t ? 'encontrados' : 'itens'}</span></div><div class="rail">` +
-      itens.map(([n, loja, url, tipo]) => `<div class="card"><div class="tile" style="background:${s.cor}">${esc(tipo)}</div><span class="name">${esc(n)}</span>` +
+      itens.map(([n, loja, url, tipo, img]) => `<div class="card">${img ? `<img class="photo" src="${img}" alt="${esc(n)}" loading="lazy" width="138" height="138">` : `<div class="tile" style="background:${s.cor}">${esc(tipo)}</div>`}<span class="name">${esc(n)}</span>` +
         `<a class="buy ${loja === 'amazon' ? 'amz' : 'shp'}" href="${url}" target="_blank" rel="sponsored noopener" data-track="click_produto" data-saga="${esc(s.nome)}" data-produto="${esc(n)}" data-loja="${loja}">Ver na ${loja === 'amazon' ? 'Amazon' : 'Shopee'}</a></div>`).join('') +
       `</div></section>`;
   }
