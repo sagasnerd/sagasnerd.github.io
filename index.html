@@ -84,7 +84,7 @@ footer p{margin:0;font-size:12px;line-height:1.5;color:var(--muted)}
       <h2>Vingadores:<br><span>Doutor Destino</span></h2>
     </div>
     <div class="body">
-      <p>A coleção de produtos chega aqui na semana da estreia. Siga o perfil pra ver primeiro!</p>
+      <p>A coleção do filme já chegou: é a primeira fileira aqui embaixo 👇 Siga o perfil pra ver as novidades primeiro!</p>
       <a class="btn" href="https://www.instagram.com/sagasnerdsen/" target="_blank" rel="noopener" data-track="hero_instagram">Seguir @sagasnerdsen →</a>
     </div>
   </section>
@@ -108,29 +108,43 @@ footer p{margin:0;font-size:12px;line-height:1.5;color:var(--muted)}
 // ===== CATÁLOGO: edite aqui =====
 // [nome, loja ("amazon"|"shopee"), link de afiliado, tipo (texto do quadrado), foto opcional]
 const SAGAS = [
+  { nome: "Vingadores: Doutor Destino", cor: "#2E5E3A", itens: [
+    ["Camiseta Vingadores: Doomsday – Doutor Destino", "shopee", "https://s.shopee.com.br/9pgdLD5oD9", "CAMISETA", "img/9pgdLD5oD9.png"],
+    ["Máscara do Doutor Destino", "shopee", "https://s.shopee.com.br/9pgdLFeCKu", "MÁSCARA", "img/9pgdLFeCKu.png"],
+    ["Figurinhas Panini – pack 6 envelopes", "shopee", "https://s.shopee.com.br/4Vf6zUbMNi", "FIGURINHAS", "img/4Vf6zUbMNi.png"],
+    ["Estatueta Doutor Destino em resina", "shopee", "https://s.shopee.com.br/5AunmjuU9b", "ESTATUETA", "img/5AunmjuU9b.png"],
+    ["Funko Pop! Thor (Vingadores: Doutor Destino)", "shopee", "https://s.shopee.com.br/1qeLodWgkb", "FUNKO", "img/1qeLodWgkb.png"]
+  ]},
   { nome: "Wandinha", cor: "#5B3F8C", itens: [
     ["Jogo Wandinha: Ataque do Hyde (Galápagos)", "shopee", "https://s.shopee.com.br/8ALlnDgcSz", "JOGO", "img/8ALlnDgcSz.png"],
+    ["Funko Pop! Wandinha Dançando", "shopee", "https://s.shopee.com.br/4qHxOL826r", "FUNKO", "img/4qHxOL826r.png"],
+    ["Funko Pop! Morticia", "shopee", "https://s.shopee.com.br/7fc8lNfHwi", "FUNKO", "img/7fc8lNfHwi.png"],
+    ["Kit peruca com tranças + Mãozinha", "shopee", "https://s.shopee.com.br/8VBFkw6RNT", "FANTASIA", "img/8VBFkw6RNT.png"],
     ["Kit caneca, almofada e almochaveiro", "shopee", "https://s.shopee.com.br/VwBmaIEUX", "KIT", "img/VwBmaIEUX.png"],
     ["Tapete de porta “Vá embora”", "shopee", "https://s.shopee.com.br/VwBmDDV1Y", "TAPETE", "img/VwBmDDV1Y.png"],
+    ["Garrafa térmica Wandinha com termômetro", "shopee", "https://s.shopee.com.br/W8yEG11ma", "GARRAFA", "img/W8yEG11ma.png"],
     ["Fusca 1/24 Wandinha com boneco", "amazon", "https://amzn.to/3UdiVsN", "MINIATURA", "amz:B0D936G2S7"],
-    ["Funko Pop! Wandinha Dançando", "amazon", "https://amzn.to/4m11bx3", "FUNKO", "amz:B0DDZSPP58"],
     ["Fandombox Mãozinha", "amazon", "https://amzn.to/4m11fgh", "MÃOZINHA", "amz:B0CLYVMC9W"]
   ]},
   { nome: "Quarteto Fantástico", cor: "#1F5FBF", itens: [
     ["Funko Pop! Mulher Invisível e Franklin", "shopee", "https://s.shopee.com.br/30dIQDmswT", "FUNKO", "img/30dIQDmswT.png"],
+    ["Funko Pop! Surfista Prateada", "shopee", "https://s.shopee.com.br/4Vf6zobfUE", "FUNKO", "img/4Vf6zobfUE.png"],
     ["Caneca Quarteto Fantástico (logo 4)", "shopee", "https://s.shopee.com.br/8UyExti4v4", "CANECA", "img/8UyExti4v4.png"],
     ["Camiseta preta logo 4", "shopee", "https://s.shopee.com.br/3fsUz0JiTP", "CAMISETA", "img/3fsUz0JiTP.png"],
-    ["Funko Pop! Surfista Prateada", "amazon", "https://amzn.to/3UxvAXu", "FUNKO", "amz:B0F97B56JH"],
     ["Camiseta azul", "amazon", "https://amzn.to/45RnakM", "CAMISETA", "amz:B0FDMG1MTZ"]
   ]},
   { nome: "Smurfs", cor: "#2E8BD6", itens: [
+    ["Kit 12 miniaturas Os Smurfs (filme)", "shopee", "https://s.shopee.com.br/8fUfxI0GOM", "MINIATURA", "img/8fUfxI0GOM.png"],
+    ["Bonecos de vinil Smurf, Smurfette e Papai Smurf", "shopee", "https://s.shopee.com.br/7AfsAYaIbX", "BONECO", "img/7AfsAYaIbX.png"],
+    ["Funko Pop! Smurfette", "shopee", "https://s.shopee.com.br/3qPQCWX1Sf", "FUNKO", "img/3qPQCWX1Sf.png"],
+    ["Funko Pop! Ranzinza", "shopee", "https://s.shopee.com.br/1gKvcZ5kKa", "FUNKO", "img/1gKvcZ5kKa.png"],
     ["Smurf Sonoplasta (Schleich)", "shopee", "https://s.shopee.com.br/8KeyS6bx1d", "MINIATURA", "img/8KeyS6bx1d.png"],
-    ["Funko Pop! Smurfette", "amazon", "https://amzn.to/3ITgLfl", "FUNKO", "amz:B0CGGH5666"],
-    ["Funko Pop! Ranzinza", "amazon", "https://amzn.to/3U84gPG", "FUNKO", "amz:B0CGH5C2TV"],
     ["Caneca Smurfs", "amazon", "https://amzn.to/40MWZIG", "CANECA", "amz:B08GG1S9ZC"]
   ]},
   { nome: "Superman", cor: "#C8102E", itens: [
-    ["Funko Pop! Krypto", "amazon", "https://amzn.to/416dGPh", "FUNKO", "amz:B0DGB5PDMB"],
+    ["Funko Pop! Krypto (Superman Legacy)", "shopee", "https://s.shopee.com.br/7pvYxvCWiI", "FUNKO", "img/7pvYxvCWiI.png"],
+    ["Funko Pop! Supergirl com Krypto filhote", "shopee", "https://s.shopee.com.br/1qeLonp81x", "FUNKO", "img/1qeLonp81x.png"],
+    ["Estatueta Superman em resina", "shopee", "https://s.shopee.com.br/80EzA6xG74", "ESTATUETA", "img/80EzA6xG74.png"],
     ["Caneca que muda de cor", "amazon", "https://amzn.to/4lQyBOg", "CANECA", "amz:B0FC5JP3H4"]
   ]}
 ];
