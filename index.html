@@ -92,7 +92,7 @@ footer p{margin:0;font-size:12px;line-height:1.5;color:var(--muted)}
 
   <footer>
     <a href="https://www.instagram.com/sagasnerdsen/" target="_blank" rel="noopener">@sagasnerdsen no Instagram</a>
-    <p>Como Associado da Amazon, ganho com compras qualificadas. Links da Shopee também são de afiliado: você não paga nada a mais por isso.</p>
+    <p>Como participante do Programa de Associados da Amazon, sou remunerado pelas compras qualificadas efetuadas. Links da Shopee também são de afiliado: você não paga nada a mais por isso.</p>
     <p>Arte do destaque: criação própria. Marcas e personagens pertencem aos seus respectivos donos.</p>
   </footer>
 </div>
@@ -110,29 +110,29 @@ const SAGAS = [
     ["Jogo Wandinha: Ataque do Hyde (Galápagos)", "shopee", "https://s.shopee.com.br/8ALlnDgcSz", "JOGO", "img/8ALlnDgcSz.png"],
     ["Kit caneca, almofada e almochaveiro", "shopee", "https://s.shopee.com.br/VwBmaIEUX", "KIT", "img/VwBmaIEUX.png"],
     ["Tapete de porta “Vá embora”", "shopee", "https://s.shopee.com.br/VwBmDDV1Y", "TAPETE", "img/VwBmDDV1Y.png"],
-    ["Fusca 1/24 Wandinha com boneco", "amazon", "https://amzn.to/3UdiVsN", "MINIATURA"],
-    ["Funko Pop! Wandinha Dançando", "amazon", "https://amzn.to/4m11bx3", "FUNKO"],
-    ["Fandombox Mãozinha", "amazon", "https://amzn.to/4m11fgh", "MÃOZINHA"],
-    ["Caneca Wandinha e Mãozinha (rosa)", "amazon", "https://amzn.to/4lXrEeH", "CANECA"]
+    ["Fusca 1/24 Wandinha com boneco", "amazon", "https://amzn.to/3UdiVsN", "MINIATURA", "amz:B0D936G2S7"],
+    ["Funko Pop! Wandinha Dançando", "amazon", "https://amzn.to/4m11bx3", "FUNKO", "amz:B0DDZSPP58"],
+    ["Fandombox Mãozinha", "amazon", "https://amzn.to/4m11fgh", "MÃOZINHA", "amz:B0CLYVMC9W"],
+    ["Caneca Wandinha e Mãozinha (rosa)", "amazon", "https://amzn.to/4lXrEeH", "CANECA", "amz:B0BQLJKL5Z"]
   ]},
   { nome: "Quarteto Fantástico", cor: "#1F5FBF", itens: [
     ["Funko Pop! Mulher Invisível e Franklin", "shopee", "https://s.shopee.com.br/30dIQDmswT", "FUNKO", "img/30dIQDmswT.png"],
     ["Caneca Quarteto Fantástico (logo 4)", "shopee", "https://s.shopee.com.br/8UyExti4v4", "CANECA", "img/8UyExti4v4.png"],
     ["Camiseta preta logo 4", "shopee", "https://s.shopee.com.br/3fsUz0JiTP", "CAMISETA", "img/3fsUz0JiTP.png"],
-    ["Funko Pop! Surfista Prateada", "amazon", "https://amzn.to/3UxvAXu", "FUNKO"],
-    ["Camiseta azul", "amazon", "https://amzn.to/45RnakM", "CAMISETA"]
+    ["Funko Pop! Surfista Prateada", "amazon", "https://amzn.to/3UxvAXu", "FUNKO", "amz:B0F97B56JH"],
+    ["Camiseta azul", "amazon", "https://amzn.to/45RnakM", "CAMISETA", "amz:B0FDMG1MTZ"]
   ]},
   { nome: "Smurfs", cor: "#2E8BD6", itens: [
     ["Smurf Sonoplasta (Schleich)", "shopee", "https://s.shopee.com.br/8KeyS6bx1d", "MINIATURA", "img/8KeyS6bx1d.png"],
-    ["Gargamel vs Smurfs (6 bonecos)", "amazon", "https://amzn.to/4mrBLZj", "BONECOS"],
-    ["Funko Pop! Smurfette", "amazon", "https://amzn.to/3ITgLfl", "FUNKO"],
-    ["Funko Pop! Ranzinza", "amazon", "https://amzn.to/3U84gPG", "FUNKO"],
-    ["Caneca Smurfs", "amazon", "https://amzn.to/40MWZIG", "CANECA"]
+    ["Gargamel vs Smurfs (6 bonecos)", "amazon", "https://amzn.to/4mrBLZj", "BONECOS", "amz:B0973FZB24"],
+    ["Funko Pop! Smurfette", "amazon", "https://amzn.to/3ITgLfl", "FUNKO", "amz:B0CGGH5666"],
+    ["Funko Pop! Ranzinza", "amazon", "https://amzn.to/3U84gPG", "FUNKO", "amz:B0CGH5C2TV"],
+    ["Caneca Smurfs", "amazon", "https://amzn.to/40MWZIG", "CANECA", "amz:B08GG1S9ZC"]
   ]},
   { nome: "Superman", cor: "#C8102E", itens: [
-    ["Funko Pop! Krypto", "amazon", "https://amzn.to/416dGPh", "FUNKO"],
-    ["Caneca que muda de cor", "amazon", "https://amzn.to/4lQyBOg", "CANECA"],
-    ["Colar com pingente", "amazon", "https://amzn.to/4lUF7Uo", "COLAR"]
+    ["Funko Pop! Krypto", "amazon", "https://amzn.to/416dGPh", "FUNKO", "amz:B0DGB5PDMB"],
+    ["Caneca que muda de cor", "amazon", "https://amzn.to/4lQyBOg", "CANECA", "amz:B0FC5JP3H4"],
+    ["Colar com pingente", "amazon", "https://amzn.to/4lUF7Uo", "COLAR", "amz:B0997F9PJN"]
   ]}
 ];
 // ===== fim do catálogo =====
@@ -151,6 +151,8 @@ document.getElementById('ck-ok').onclick = () => { try { localStorage.setItem('c
 document.getElementById('ck-no').onclick = () => { try { localStorage.setItem('ck', 'no'); } catch (e) {} ck.hidden = true; };
 function track(name, params) { if (window.gtag) gtag('event', name, params || {}); }
 const rowsEl = document.getElementById('rows'), emptyEl = document.getElementById('empty'), heroEl = document.getElementById('hero'), q = document.getElementById('q');
+const AMZ_TAG = 'findsamazon20-20';
+const imgSrc = i => i && i.startsWith('amz:') ? 'https://ws-na.amazon-adsystem.com/widgets/q?_encoding=UTF8&ASIN=' + i.slice(4) + '&Format=_SL250_&ID=AsinImage&MarketPlace=BR&ServiceVersion=20070822&WS=1&tag=' + AMZ_TAG + '&language=pt_BR' : i;
 const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 function render(term) {
@@ -161,7 +163,7 @@ function render(term) {
     if (!itens.length) continue;
     total += itens.length;
     html += `<section class="row"><div class="row-h"><h2>${esc(s.nome)}</h2><span>${itens.length} ${t ? 'encontrados' : 'itens'}</span></div><div class="rail">` +
-      itens.map(([n, loja, url, tipo, img]) => `<div class="card">${img ? `<img class="photo" src="${img}" alt="${esc(n)}" loading="lazy" width="138" height="138">` : `<div class="tile" style="background:${s.cor}">${esc(tipo)}</div>`}<span class="name">${esc(n)}</span>` +
+      itens.map(([n, loja, url, tipo, img]) => `<div class="card">${img ? `<img class="photo" src="${imgSrc(img)}" alt="${esc(n)}" loading="lazy" width="138" height="138" onerror="this.outerHTML='<div class=&quot;tile&quot; style=&quot;background:${s.cor}&quot;>${esc(tipo)}</div>'">` : `<div class="tile" style="background:${s.cor}">${esc(tipo)}</div>`}<span class="name">${esc(n)}</span>` +
         `<a class="buy ${loja === 'amazon' ? 'amz' : 'shp'}" href="${url}" target="_blank" rel="sponsored noopener" data-track="click_produto" data-saga="${esc(s.nome)}" data-produto="${esc(n)}" data-loja="${loja}">Ver na ${loja === 'amazon' ? 'Amazon' : 'Shopee'}</a></div>`).join('') +
       `</div></section>`;
   }
